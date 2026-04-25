@@ -1,0 +1,53 @@
+{
+  "pre_registration_commit": "7523931",
+  "pre_registration_file": "invariants_preregistration_v6_tinyllama.md",
+  "model": "TinyLlama/tinyLlama-intermediate-checkpoints",
+  "architecture": {
+    "class": "LlamaForCausalLM",
+    "n_layers": 22,
+    "n_heads": 32,
+    "n_kv_heads": 4,
+    "hidden_size": 2048,
+    "d_head": 64,
+    "gqa": true
+  },
+  "precision": "float32",
+  "checkpoint_revisions": {
+    "10": "step-10k-token-21B",
+    "20": "step-20k-token-42B",
+    "40": "step-40k-token-84B",
+    "80": "step-80k-token-168B",
+    "160": "step-160k-token-336B",
+    "640": "step-640k-token-1342B",
+    "1431": "step-720k-token-1510B"
+  },
+  "checkpoint_deviations": {
+    "1431": {
+      "requested": "step-1431k",
+      "used": "step-720k-token-1510B",
+      "distance_k": 711
+    }
+  },
+  "primary_result": {
+    "rho": 0.4359850319172353,
+    "p": 1.465371788874073e-09,
+    "n": 176,
+    "ci_lo": 0.30212415504710377,
+    "ci_hi": 0.5687831431697444
+  },
+  "primary_verdict": "FAIL_WRONG_DIRECTION",
+  "methodology_null": {
+    "mean": 0.004640468853180716,
+    "std": 0.0697563193302439,
+    "ci_95": [
+      -0.13753026634382567,
+      0.1281244221879815
+    ],
+    "gate": "CAUTION",
+    "adjusted_thresholds": {
+      "strong": 0.35,
+      "partial": 0.25,
+      "weak": 0.15
+    }
+  }
+}
