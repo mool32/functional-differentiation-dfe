@@ -13,18 +13,20 @@ This is the single index across the entire project. Three companion state docs g
 
 ## 1. The story in three sentences
 
-We tested whether a structural early-training invariant predicts head ablation effects in transformer models, and whether the same invariant crosses to biological substrates. Across five language model checkpoints from three independent teams, the invariant replicates with consistent magnitude (ρ ∈ [−0.55, −0.42]). Five biological pre-registered tests under strict rules failed; the ML invariant is now characterized as universal within transformer training but not extending to the biology operationalizations attempted.
+We tested whether a structural early-training invariant predicts head ablation effects in transformer models, and whether the same invariant crosses to biological substrates. Across **four** language model checkpoints from two independent teams within the GPT-NeoX/OLMo-2 family, the invariant replicates with consistent magnitude (ρ ∈ [−0.55, −0.42]). A fifth-scale cross-team replication on TinyLlama-1.1B (Llama+GQA, SlimPajama+StarCoder) returned **+0.44** (FAIL_WRONG_DIRECTION under pre-reg v6), demonstrating that the negative-ρ early-checkpoint regime is **not universal** across gradient-trained transformers but family-specific. Five biological pre-registered tests under strict rules failed; the ML invariant is now characterized as a property of the GPT-NeoX/OLMo-2 family on Pile-like data, broken on Llama+GQA+code-data, and not extending to the biology operationalizations attempted.
 
 ## 2. Active project state
 
-**ML track (5 scales × 3 teams):**
+**ML track (5 scales × 3 teams, all 5 closed under pre-reg):**
 - Pythia 160M / 410M / 1.4B (EleutherAI, GPT-NeoX, Pile): PRE-REG PASS
 - OLMo-2 1B (AllenAI, OLMo-2, Dolma): PRE-REG PASS
-- TinyLlama-1.1B (Singapore U, Llama, SlimPajama+StarCoder): **RUNNING NOW**
+- TinyLlama-1.1B (Singapore U, Llama+GQA, SlimPajama+StarCoder): **PRE-REG FAIL_WRONG_DIRECTION** (commit `a323bb8`, ρ=+0.436, see `analyses/tier2_tinyllama_independent_verification.md`)
 
 **Biology track:** CLOSED honestly under strict pre-registration. Five operationalizations all FAIL or HOLD.
 
-**Paper scope decision:** ML-only paper. Awaiting TinyLlama verdict before writeup.
+**Sister project:** `Robustness/` (separate git repo, locked at `7a5bab4`). Tests ALUM continuation sign-shift on Pythia 160M; orthogonal pre-reg, no claim merging with the 5-scale invariant test. See `Robustness/README.md`.
+
+**Paper scope decision:** ML-only paper, **scope downgraded** to 4 scales × 2 architecture families × 2 teams. TinyLlama included as documented counter-example, not as failure. Writeup direction pending user choice (see RESUME_HERE.md §"Step 2 — paper-side: writeup decision pending").
 
 ## 3. ML findings — locked
 
@@ -36,7 +38,7 @@ We tested whether a structural early-training invariant predicts head ablation e
 | Pythia 410M-deduped | 410M | GPT-NeoX | Pile | **−0.555** | 144 |
 | Pythia 1.4B-deduped | 1.4B | GPT-NeoX | Pile | **−0.484** | 144 |
 | OLMo-2 1B-early | 1B | OLMo-2 | Dolma | **−0.487** | 256 |
-| TinyLlama-1.1B | 1.1B | Llama | SlimPajama | (running) | 176 |
+| TinyLlama-1.1B | 1.1B | Llama+GQA | SlimPajama+StarCoder | **+0.436** (FAIL_WRONG_DIRECTION) | 176 |
 
 All values from same-checkpoint correlation at step ≈ 0.7% of training (Pythia step 1000 / OLMo step 1000 / TinyLlama step 10k).
 
@@ -65,7 +67,7 @@ Discrimination is training-driven (step-0 gap = 0 in 160M control).
 | v1 (`f99769b`) | Phase 1a primary OV_PR @ step143k 410M | 2026-04-24 | NULL |
 | v2 (`8be0f11`) | 1.4B 5-test joint | 2026-04-24 | 4/5 PASS |
 | v3 (`171aacd`) | OLMo-2 1B cross-architecture | 2026-04-24 | PASS |
-| v6 (`7523931`) | TinyLlama-1.1B cross-team | 2026-04-25 | running |
+| v6 (`7523931`) | TinyLlama-1.1B cross-team | 2026-04-25 | **FAIL_WRONG_DIRECTION** (`a323bb8`) |
 
 ## 4. Biology findings — closed under strict rules
 

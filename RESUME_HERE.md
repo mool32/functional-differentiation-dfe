@@ -1,99 +1,88 @@
 # Resume here — for next session
 
-**Last context end:** 2026-04-25 ~13:58 UTC, mid-TinyLlama Colab run.
-**Latest commit on main:** `e0693a5` (TinyLlama torch.load idempotent patch).
+**Last context end:** 2026-04-25, post-TinyLlama landing + Robustness pre-reg lock.
+**Latest commit on main (paper):** `a323bb8` (TinyLlama-1.1B cross-team replication: PRIMARY FAIL_WRONG_DIRECTION).
+**Sister repo:** `Robustness/` locked at `7a5bab4` + Phase 0 prep at `642e383`.
+
+## TinyLlama outcome — closed
+
+ρ(OV_PR @ step-10k, |Δ|) = **+0.4360** (n=176, p=1.5e-9, CI [+0.302, +0.569]).
+Direction positive → Rule 1 prerequisite fails → **FAIL_WRONG_DIRECTION** under
+locked pre-reg v6 (commit `7523931`). Independent verification matches verdict
+JSON to 4 decimal places.
+
+Effective scope: **4 scales × 2 architecture families × 2 teams** (Pythia
+GPT-NeoX 160M/410M/1.4B + OLMo-2 1B). Negative-ρ regime is not universal
+across gradient-trained transformers; breaks on Llama+GQA+SlimPajama.
+
+Three confounded variables differ between TinyLlama and the 4-scale set
+(architecture, data, team). Cause unattributable without new pre-reg
+(Rule 5).
+
+See `analyses/tier2_tinyllama_independent_verification.md` for full
+trajectory + QK gap + decision rule application.
 
 ## What's running right now
 
-**TinyLlama-1.1B Colab notebook** — pre-reg `7523931`. At session end it was at step-10k checkpoint, 140/176 ablations done, ~14 s/head, baseline loss 3.02. ETA for full sweep (7 checkpoints) ≈ 3 hours from notebook start.
+Nothing on the paper side. TinyLlama landed and is closed (commit `a323bb8`).
 
-**Output destination:** `/content/drive/MyDrive/DFE_research/tier2_tinyllama/`
-Files when done:
-- `tier2_tinyllama_ablations.csv`
-- `tier2_tinyllama_spectral.csv`
-- `tier2_tinyllama_verdict.json`
-- `wt103_batches.pt`
+Robustness sister project is **post-lock, pre-Phase-0**:
+- Pre-reg v1 locked at `Robustness/` commit `7a5bab4`.
+- Phase 0 V-checks notebook ready at `Robustness/notebooks/00_phase0_vchecks.ipynb` (commit `642e383`).
+- Awaiting: `gh repo create` + push to GitHub before Colab notebook can clone.
+- Then Colab Pro+ runs Phase 0 → if all PASS, v1.1 hash-chain anchor update → Phase 1 main run.
 
 ## What to do in next session
 
 ### Step 1 — read state
 1. Read `PROJECT_MASTER_INDEX.md` (single source of truth across project)
 2. Read this file (RESUME_HERE.md)
-3. Check git log: `cd "paper" && git log --oneline -10`
+3. Check git log on both repos: `paper/` → main commit `a323bb8`; `Robustness/` → main commit `642e383`.
 
-### Step 2 — check TinyLlama status
-- If user's Colab still running or finished: download the three files via @path or Drive zip
-- Place them at `paper/data/tier2_tinyllama_*.csv`
-- Run verdict analysis (script below)
+### Step 2 — paper-side: writeup decision pending
 
-### Step 3 — verdict computation script
+TinyLlama is closed `FAIL_WRONG_DIRECTION`. Per pre-reg v6 §8 explicit:
+"ML cross-architecture claim becomes Pythia + OLMo (family A & B) only."
 
-For TinyLlama, run analysis identical to OLMo (commit `bea4ffc`, file `analyses/tier2_olmo_verdict.json`). Quick recipe:
+Two reasonable directions, awaiting user choice:
+- **(a) Honest 4-scale paper.** Reframe central claim to "early-checkpoint
+  negative-ρ regime within GPT-NeoX/OLMo-2 family on Pile-like data; broken
+  in Llama+GQA+SlimPajama (TinyLlama counter-example)". The TinyLlama result
+  is INCLUDED as a structural finding, not buried.
+- **(b) Defer paper, isolate cause.** Open new pre-reg v7 to disentangle
+  the three confounded variables (architecture / data / team) — e.g., run
+  a non-GQA Llama on Pile, or TinyLlama on a clean subset. Compute heavy.
+  Rule 5 binding: each new variable isolation = own locked pre-reg.
 
-```python
-import pandas as pd, numpy as np
-from scipy import stats as sp
+Recommendation: (a) is the high-integrity path. The negative result is
+content. The breakdown at TinyLlama is a *finding*, not a setback. The
+paper gets a sharp scope and a clean counterexample, instead of a vague
+universality claim.
 
-abl = pd.read_csv('data/tier2_tinyllama_ablations.csv')
-spec = pd.read_csv('data/tier2_tinyllama_spectral.csv')
-m = spec.merge(abl, on=['checkpoint_k','revision','layer_idx','head_idx'], how='outer')
-m['abs_delta'] = m['delta'].abs()
+### Step 3 — Robustness side: Phase 0 readiness
 
-# PRIMARY: rho(OV_PR @ step-10k, |Delta| @ step-10k)
-d10k = m[m.checkpoint_k == 10]
-rho, p = sp.spearmanr(d10k['OV_PR'], d10k['abs_delta'])
-print(f'Primary: rho={rho:+.4f}, p={p:.2e}, n={d10k.dropna(subset=["OV_PR","abs_delta"]).shape[0]}')
+Pre-reg v1 locked at `Robustness/` commit `7a5bab4`. Phase 0 V-checks
+notebook ready at `notebooks/00_phase0_vchecks.ipynb` (commit `642e383`).
+Compute platform: Colab Pro+.
 
-# Methodology null gate
-rng = np.random.default_rng(20260425)
-clean = d10k.dropna(subset=['OV_PR','abs_delta'])
-nulls = [sp.spearmanr(clean['OV_PR'], rng.permutation(clean['abs_delta'])).statistic for _ in range(200)]
-ci = (np.percentile(nulls, 2.5), np.percentile(nulls, 97.5))
-print(f'Null span: [{ci[0]:+.3f}, {ci[1]:+.3f}], gate {"PASS" if max(abs(ci[0]),abs(ci[1])) <= 0.10 else "CAUTION" if max(abs(ci[0]),abs(ci[1])) <= 0.15 else "FAIL"}')
-```
+To run Phase 0:
+1. From `Robustness/` directory: `gh repo create mool32/robustness-signshift --private --source=. --push` (or push to existing remote).
+2. Update `REPO_URL` in the Colab notebook if repo name differs.
+3. Run notebook in Colab Pro+ A100. Halts on any V-check failure.
+4. On all-PASS: pull V1, V2 anchors from `data/phase0/phase0_summary.json`,
+   commit as `v1.1-anchors` to lock numerical baselines into the pre-reg.
+5. Then build and run Phase 1 notebook (separate, not yet built).
 
-### Step 4 — apply pre-reg v6 decision rule
+### Tempting but Rule 5–prohibited
 
-Pre-reg `7523931` thresholds:
-- PASS: |ρ| ≥ 0.30, neg, p<0.01, gate PASS
-- PARTIAL: 0.20–0.30, neg, gate PASS
-- WEAK: 0.10–0.20, neg, gate ≥ CAUTION
-- FAIL_WRONG_DIRECTION: positive AND |ρ| ≥ 0.10
-- NULL: |ρ| < 0.10
-- HOLD: gate FAIL regardless
-
-Reference window: ρ ∈ [−0.55, −0.42] from prior 4 scales.
-
-### Step 5 — commit verdict
-
-Same pattern as OLMo (`bea4ffc`):
-```
-verdict_data = {
-    'pre_registration_commit': '7523931',
-    'pre_registration_file': 'invariants_preregistration_v6_tinyllama.md',
-    'model': 'TinyLlama/tinyLlama-intermediate-checkpoints',
-    'primary_result': {...},
-    'primary_verdict': '...',
-    'methodology_null': {...},
-    'cross_scale_comparison': {
-        'Pythia_160M': -0.416,
-        'Pythia_410M': -0.555,
-        'Pythia_1.4B': -0.484,
-        'OLMo2_1B': -0.4868,
-        'TinyLlama_1.1B': <new_value>,
-    },
-}
-```
-
-### Step 6 — decide writeup direction
-
-If TinyLlama PASS (likely given 4/4 prior PASS):
-- 5 scales × 3 architecture families × 3 teams locked
-- Begin Paper outline (already drafted in `PROJECT_MASTER_INDEX.md` §7)
-
-If TinyLlama FAIL_WRONG_DIRECTION or HOLD:
-- Honest scope downgrade. Paper covers Pythia + OLMo only.
-- New pre-reg required for any rescue attempt.
+The TinyLlama positive ρ at early checkpoint AND the Robustness H1
+(positive Δρ from ALUM continuation) point in the same direction. Tempting
+to claim "TinyLlama supports the robustness hypothesis". **No.** TinyLlama
+was pre-registered as a universality test under v6; the test was negative
+for the universal claim. The Robustness project was pre-registered
+separately under `7a5bab4` on Pythia 160M ALUM continuation. They cannot
+be merged post-hoc. Each pre-reg stands or falls on its own pre-registered
+test.
 
 ## Pre-registration discipline still binding
 
