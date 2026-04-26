@@ -80,3 +80,37 @@ Both models exhibit ρ(QK_PR, |Δ|) initially negative (−0.64 at 410M step 100
 ---
 
 *Locked 2026-04-24, before any 1.4B work.*
+
+---
+
+## Appendix — scope qualifier (added 2026-04-26 post pre-reg v6 close)
+
+The "canonical language" above (and the body of this document) was locked
+before the OLMo-2 1B and TinyLlama-1.1B cross-team replications. As of
+2026-04-26 the empirical scope is:
+
+- **Within the GPT-NeoX/OLMo-2 family on Pile/Dolma data** (4 scales,
+  2 teams: Pythia 160M/410M/1.4B by EleutherAI on Pile + OLMo-2 1B by
+  AllenAI on Dolma): the pre-registered findings A–E above replicate.
+  Numbers extend in the direction predicted; the "step-1000 OV signal"
+  framing remains accurate.
+
+- **Outside this family:** TinyLlama-1.1B (Llama+GQA, SlimPajama+StarCoder,
+  Singapore U / TinyLlama Project) under pre-reg v6 returned ρ=+0.44 at
+  step-10k (FAIL_WRONG_DIRECTION; commit `a323bb8`,
+  `tier2_tinyllama_independent_verification.md`). The OV sign and the QK
+  two-phase trajectory **do not replicate** in TinyLlama. Three variables
+  differ (architecture incl. GQA, data incl. code-heavy mix, team); per
+  Rule 5 cause is unattributable without a new pre-registration that
+  isolates one variable.
+
+**Implication for write-up language.** Anywhere this document or its
+descendants say "universal" / "cross-scale" / "across architectures",
+add the qualifier "within the GPT-NeoX/OLMo-2 family" unless an
+explicit cross-family claim is being made. The body of this document
+is **not retroactively edited** — locked-frozen language is preserved
+above; this appendix carries the scope correction. Any new writeup
+material drafted from 2026-04-26 onward must use the qualified
+formulation from the start.
+
+This is the "scope qualified v1" position. Tag in git: `scope_qualified_v1`.

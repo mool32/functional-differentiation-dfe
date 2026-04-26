@@ -87,7 +87,7 @@ This does not contradict the primary finding; it refines its interpretation:
 
 ## What this enables
 
-1. **Paper-level claim:** OV_PR at step 1000 is a universal predictor of DFE tail structure across 160M → 1.4B (8× parameter range). Pre-registered. Four of five pre-registered tests pass; the fifth fails in an interpretable, scale-dependent way.
+1. **Paper-level claim:** OV_PR at step 1000 is a universal predictor of DFE tail structure across 160M → 1.4B (8× parameter range) **within the GPT-NeoX/OLMo-2 family**. Pre-registered. Four of five pre-registered tests pass; the fifth fails in an interpretable, scale-dependent way. *(Scope qualifier added 2026-04-26 post pre-reg v6 close: cross-team replication on TinyLlama-1.1B (Llama+GQA, SlimPajama+StarCoder) returned ρ=+0.44, FAIL_WRONG_DIRECTION; see commit `a323bb8` and `tier2_tinyllama_independent_verification.md`. The "universal" framing applies within {GPT-NeoX, OLMo-2} on Pile/Dolma; not across all gradient-trained transformers.)*
 
 2. **Mechanistic handle:** the sign-flip of ρ(QK_PR, |Δ|) between step 2000 and step 4000 is universal and clean. This marks a training-stage phase transition at a fixed *number* of training steps (not fixed fraction of training), identical across three scales.
 
@@ -103,7 +103,9 @@ This does not contradict the primary finding; it refines its interpretation:
 
 ## Locked interpretation — canonical language for write-up
 
-> "Four of five pre-registered tests on Pythia 1.4B passed; the fifth, S-1 within-class gradation, failed in an interpretable scale-dependent way consistent with strengthened between-class QK discrimination (+40.88 gap vs +20.31 at 410M). The primary finding — that OV participation ratio at training step 1000 predicts per-head tail contribution — replicates across three scales spanning an 8× parameter range, with ρ = −0.42, −0.55, −0.48 at 160M, 410M, 1.4B. The universal sign-flip structure of ρ(QK_PR, |Δ|) between step 2000 and step 4000 is independent of model size. The invariant's predictive mechanism transitions from within-and-between-class at smaller scales to predominantly between-class at larger scales, while aggregate magnitude is preserved."
+> "Four of five pre-registered tests on Pythia 1.4B passed; the fifth, S-1 within-class gradation, failed in an interpretable scale-dependent way consistent with strengthened between-class QK discrimination (+40.88 gap vs +20.31 at 410M). The primary finding — that OV participation ratio at training step 1000 predicts per-head tail contribution **within the GPT-NeoX/OLMo-2 family** — replicates across three scales spanning an 8× parameter range, with ρ = −0.42, −0.55, −0.48 at 160M, 410M, 1.4B. The sign-flip structure of ρ(QK_PR, |Δ|) between step 2000 and step 4000 is independent of model size **within this family**. The invariant's predictive mechanism transitions from within-and-between-class at smaller scales to predominantly between-class at larger scales, while aggregate magnitude is preserved."
+
+*(Scope qualifier added 2026-04-26: TinyLlama-1.1B (Llama+GQA, SlimPajama+StarCoder) under pre-reg v6 returned ρ=+0.44 (FAIL_WRONG_DIRECTION). Both the OV_PR sign and the QK two-phase trajectory do not replicate in TinyLlama. The "within GPT-NeoX/OLMo-2 family" qualifier reflects this and is binding for any writeup language. Causal attribution between {GQA, code-data, team} requires its own pre-reg per Rule 5.)*
 
 ---
 

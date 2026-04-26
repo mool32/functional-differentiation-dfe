@@ -177,7 +177,7 @@ This is a small research budget for two papers. Bottleneck is elapsed time, not 
 - **T2.1 scaling does not replicate qualitatively:** findings become Pythia-410M-specific. Paper 2 becomes weaker; reframe abstract to acknowledge scope.
 - **T2.3 inverse-meta de-biasing hypothesis fails:** drop from Paper 3 main text, relegate to "Open questions."
 - **T2.4 self-modeling does not replicate on 1.4B:** Paper 3 scope is explicitly Pythia 410M base. Paper still publishable but narrower. Needs explicit limitation statement.
-- **T3.1 cross-architecture fails:** substrate-independence claim downgraded. Paper 2 becomes "universality in one architecture family" rather than substrate-independent generalization.
+- **T3.1 fallback active (TinyLlama FAIL):** Paper 2 scope qualifies to "universality within GPT-NeoX/OLMo-2 family". TinyLlama-1.1B cross-team replication (pre-reg v6, locked 2026-04-25, closed 2026-04-25 commit `a323bb8`) returned ρ=+0.44 FAIL_WRONG_DIRECTION. Three confounded variables (architecture/data/team) differ between TinyLlama and the 4-scale set; cause unattributable without new pre-reg per Rule 5. TinyLlama is reported in Paper 2 as a documented counter-example bracketing the regime, not buried.
 
 ## Integration with Paper 2 LaTeX
 

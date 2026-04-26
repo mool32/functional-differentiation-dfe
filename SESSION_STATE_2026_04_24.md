@@ -1,5 +1,7 @@
 # Session state — 2026-04-24
 
+> **FROZEN SNAPSHOT (header added 2026-04-26).** This file documents the state on 2026-04-24, before TinyLlama-1.1B cross-team replication landed. Body NOT edited. Subsequent events (TinyLlama close FAIL_WRONG_DIRECTION at commit `a323bb8`, scope qualification, Robustness sister project lock at `7a5bab4`) live in `RESUME_HERE.md`, `PROJECT_MASTER_INDEX.md`, and the appendix of `analyses/phase1a_findings_framing.md`. Statements like "universal across 3 scales" in the body below are accurate as of 2026-04-24 within the GPT-NeoX family scope; the "universal" framing was qualified on 2026-04-26 (tag `scope_qualified_v1`).
+
 Complete snapshot of the spectral-invariants investigation for easy restoration in a future session. Paired with memory file `~/.claude/projects/-Users-teo/memory/project_dfe_pilot.md`.
 
 **Do not delete this file.** It is the single source of truth for where Phase 1 ended and what remains to do before paper writeup.

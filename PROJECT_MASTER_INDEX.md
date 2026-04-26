@@ -17,7 +17,7 @@ We tested whether a structural early-training invariant predicts head ablation e
 
 ## 2. Active project state
 
-**ML track (5 scales × 3 teams, all 5 closed under pre-reg):**
+**ML track (5 tested, 4 PASS within GPT-NeoX/OLMo-2 family + 1 FAIL_WRONG_DIRECTION on Llama+GQA):**
 - Pythia 160M / 410M / 1.4B (EleutherAI, GPT-NeoX, Pile): PRE-REG PASS
 - OLMo-2 1B (AllenAI, OLMo-2, Dolma): PRE-REG PASS
 - TinyLlama-1.1B (Singapore U, Llama+GQA, SlimPajama+StarCoder): **PRE-REG FAIL_WRONG_DIRECTION** (commit `a323bb8`, ρ=+0.436, see `analyses/tier2_tinyllama_independent_verification.md`)
