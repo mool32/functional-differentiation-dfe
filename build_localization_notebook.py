@@ -43,6 +43,7 @@ drive.mount('/content/drive')
 
 cells.append(code(
 f"""import os, time, json, math, warnings
+os.environ['PYTORCH_CUDA_ALLOC_CONF'] = 'expandable_segments:True'   # reduce fragmentation
 warnings.filterwarnings('ignore')
 import numpy as np, torch
 from transformers import AutoModelForCausalLM, get_cosine_schedule_with_warmup
@@ -55,7 +56,7 @@ SUMMARY     = os.path.join(DRIVE, 'forgetting_summary.json')
 MODEL_NAME, THETA_PRE = 'EleutherAI/pythia-410m-deduped', 143000
 LR, WARMUP_FRAC, FT_SEQ, FT_BATCH = 2e-5, 0.10, 1024, 8
 SEED = 1                                   # one deterministic re-FT for the diagnostic
-EVAL_BS = 20
+EVAL_BS = 10                                # smaller for 22GB GPUs (loss is batch-invariant)
 LA_PRE = 2.891820                          # locked task-A baseline
 
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
@@ -86,6 +87,7 @@ def load_pre():
 def finetune(seed, n_steps):
     torch.manual_seed(seed); np.random.seed(seed)
     m = load_pre(); m.train()
+    m.gradient_checkpointing_enable(); m.config.use_cache = False   # fits 22GB; theta_ft unchanged (grads identical)
     opt = torch.optim.AdamW(m.parameters(), lr=LR, weight_decay=0.0)
     sched = get_cosine_schedule_with_warmup(opt, int(WARMUP_FRAC*n_steps), n_steps)
     g = torch.Generator().manual_seed(seed)
@@ -104,6 +106,7 @@ cells.append(code(
 """# Re-FT seed 1 to N -> theta_ft (deterministic up to CUDA atomics); witness vs summary
 log('re-FT seed 1 ...')
 ft = finetune(SEED, N)
+if device=='cuda': torch.cuda.empty_cache()   # free optimizer states before eval/revert
 La_ft = eval_loss(ft, taskA)
 total_forget = La_ft - LA_PRE
 log(f'theta_ft task-A loss {La_ft:.5f} (expected {La_ft_expected:.5f}, diff {abs(La_ft-La_ft_expected):.2e}); '
