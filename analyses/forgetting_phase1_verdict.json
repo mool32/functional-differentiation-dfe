@@ -1,0 +1,44 @@
+{
+  "prereg_sha256": "d282f228f784dcf234610dca6bd30997030b7ae16d68b4497cfeee934331a723",
+  "date": "2026-06-09",
+  "La_pre": 2.89182,
+  "dv_validity_gate": {
+    "threshold": 0.3,
+    "per_seed": {
+      "1": {
+        "La_ft": 3.04433,
+        "total_forget": 0.15251,
+        "sum_A_h": 0.008,
+        "dv_ratio": 0.0524
+      },
+      "2": {
+        "La_ft": 3.08122,
+        "total_forget": 0.1894,
+        "sum_A_h": 0.00626,
+        "dv_ratio": 0.0331
+      },
+      "3": {
+        "La_ft": 3.05677,
+        "total_forget": 0.16495,
+        "sum_A_h": 0.00452,
+        "dv_ratio": 0.0274
+      }
+    },
+    "median_dv_ratio": 0.0331,
+    "verdict": "INCONCLUSIVE_BY_DV"
+  },
+  "exploratory_null": {
+    "init_effect_p": 0.968,
+    "init_partial_eta2": 0.0,
+    "matched_em_vs_gr_Z": -0.23,
+    "matched_em_vs_gr_p": 0.818,
+    "A_h_median_by_class": {
+      "born": 1e-05,
+      "emergent": 2.2e-05,
+      "growing": 1.6e-05,
+      "never": 1.2e-05
+    }
+  },
+  "H1_verdict": "INCONCLUSIVE_BY_DV (+ exploratory null; no masked effect)",
+  "next": "weight-group localization diagnostic requires new pre-reg (Rule 5)"
+}
