@@ -1,0 +1,59 @@
+{
+  "preregistration_seal": {
+    "locked_file": "paper/analyses/criticality_preregistration_v1.LOCKED.md",
+    "content_sha256": "eb1702d01cf43ea5718dda5c6f61bace36201db2d3112493c61c9a9742768d69",
+    "git_commit_sha": "GIT_UNAVAILABLE"
+  },
+  "model": "EleutherAI/pythia-410m-deduped",
+  "checkpoint_revisions": {
+    "step512": "c63285838d79c704d97d3ef94674c47bd33aa17f",
+    "step1000": "a3b3aff9a656ab34fec3474eb60bb5b487639539",
+    "step2000": "9e23a5268dd4ad133dec33b76520555340e66968",
+    "step4000": "ddd10125d4ced549dc5c6fb9f923b931b60656f4",
+    "step8000": "4b3494672ae1c438524a7deb507f6d4f1f91d75d",
+    "step16000": "2e7e5f21ad88aa13c6d7feb6925fad2cf8a151ef",
+    "step64000": "c8a9ef5387c76d7932a120c094b7936d42c764f9",
+    "step143000": "c66f7467608ffee8fca0d28cf1f46a7574b53cec"
+  },
+  "n_checkpoints": 8,
+  "class_counts": {
+    "born": 6,
+    "emergent": 56,
+    "growing": 33,
+    "never": 49,
+    "transient": 0
+  },
+  "thresholds_locked": {
+    "R": 2.0,
+    "R_ci_lower": 1.0
+  },
+  "primary_OV": {
+    "tv_median_by_class": {
+      "born": 0.8078409275791357,
+      "emergent": 1.0943466016735566,
+      "growing": 0.9978219976654897,
+      "never": 1.033413605613321
+    },
+    "R": 1.2351713853563622,
+    "R_ci95": [
+      1.0286858680177156,
+      1.418648476543098
+    ],
+    "verdict": "FAIL"
+  },
+  "secondary_QK": {
+    "tv_median_by_class": {
+      "born": 0.33591536839856573,
+      "emergent": 0.38775228967548414,
+      "growing": 0.4285620335765144,
+      "never": 0.8182410100154557
+    },
+    "R": 1.154315420351395,
+    "R_ci95": [
+      0.8765701188612908,
+      1.300681151125107
+    ],
+    "verdict": "FAIL"
+  },
+  "compute_seconds": 1741.8887009620667
+}
