@@ -121,7 +121,7 @@ cells.append(code(
 def grp(name):
     n = name.lower()
     if 'embed_in' in n or 'embed_out' in n: return 'embeddings'
-    if 'layernorm' in n:                    return 'layernorm'
+    if 'layernorm' in n or 'layer_norm' in n: return 'layernorm'   # GPTNeoX: input_layernorm + final_layer_norm
     if 'attention.query_key_value' in n:    return 'QKV'
     if 'attention.dense' in n:              return 'attn_output'
     if 'mlp.' in n:                          return 'MLP'
